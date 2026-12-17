@@ -69,4 +69,4 @@ Key Dashboard Components
 
 Pallavi Gosar
 Finance Post Graduate | Data Analyst (SQL • Power BI • Advanced Excel • Python • AI-Assisted Analytics)
-🔗 [https://www.linkedin.com/in/pallavi-gosarr-10559322/](https://www.linkedin.com/in/pallavi-gosarr-10559322/)| 💻 [GitHub Portfolio](https://github.com/pallavigosarr)
+🔗 [LinkedIn](https://www.linkedin.com/in/pallavi-gosarr-10559322/)| 💻 [GitHub Portfolio](https://github.com/pallavigosarr)
