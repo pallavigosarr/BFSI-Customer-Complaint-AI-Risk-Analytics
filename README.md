@@ -56,7 +56,8 @@ Based on the dashboard findings, leadership should implement three concrete acti
 
 📊 Power BI Dashboard Preview
 
-(Replace the image path below with your actual screenshot uploaded to the images/ folder)
+<img width="867" height="485" alt="bfsi_dashboard_preview" src="https://github.com/user-attachments/assets/e6fc3cab-6e1e-4095-8897-f203e5d33207" />
+
 
 Key Dashboard Components
 
