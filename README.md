@@ -27,14 +27,20 @@ Build an end-to-end AI-Assisted NLP & Business Intelligence Pipeline on 2,000 re
 
 An audit of the 2,000 AI-classified retail banking records reveals four critical patterns:
 1. Account Access & Payment Friction Dominates Ticket Volume (~55%+ of Queries):
-	• The largest operational bottleneck is Account Access & Customer Support Failure, driven by recurring failures in card activation, declined card payments, pending top-ups/transfers, ATM cash dispensing errors, and lost/stolen phone or card freezes (e.g., CFPB-100015, CFPB-100109, CFPB-101242).
+
+   	• The largest operational bottleneck is Account Access & Customer Support Failure, driven by recurring failures in card activation, declined card payments, pending top-ups/transfers, ATM cash dispensing errors, and lost/stolen phone or card freezes (e.g., CFPB-100015, CFPB-100109, CFPB-101242).
+	
 	• Notably, model confidence is highest (80%–99%) on explicit operational failures such as failed transfers, missing cheque/cash deposits, and app top-up errors (CFPB-100049, CFPB-100109, CFPB-101551).
 2. High-Confidence Fraud & Card-Theft Signals Require Zero-Latency Routing:
+	
 	• Queries involving stolen cards, cloned cards, and unrecognized withdrawals (e.g., CFPB-100040, CFPB-100164, CFPB-100186, CFPB-101073) consistently score 85%–95%+ AI confidence under Unauthorized Transaction & Fraud Dispute.
 3. Exposure-Weighted Triage Separates Urgent Wealth/Gold Churn from Routine FAQs:
+	
 	• Combining ai_risk_level = "High Escalation / Churn Risk" with account_balance_inr >= 75,000 isolates high-value Immediate Escalation cases—such as Wealth/Platinum and Gold customers explicitly demanding immediate account termination (CFPB-100347, CFPB-100430, CFPB-101541) or reporting stolen cards (CFPB-101073).
 4. Zero-Shot Semantic Drift on Ambiguous / FX Queries (Human-in-the-Loop Opportunity):
+	
 	• Because mteb/banking77 comes from a digital multi-currency retail banking domain, general inquiries about foreign currency exchange rates, disposable virtual cards, and KYC identity verification frequently map with lower confidence (22%–35%) into Loan Servicing, EMI & Foreclosure Delay or Billing, Late Fee & Interest Overcharge (e.g., CFPB-100001, CFPB-100008, CFPB-100110).
+	
 	• Takeaway: Tracking ai_confidence_pct directly in the dataset allows analysts to separate high-certainty operational tickets (>= 60%) from low-confidence edge cases (< 35%) that require label refinement or human review.
 
 💡 Strategic Recommendations for Banking Operations
