@@ -18,7 +18,9 @@ Build an end-to-end AI-Assisted NLP & Business Intelligence Pipeline on 2,000 re
 • Data Source: Hugging Face mteb/banking77 retail banking dataset (2,000 sampled customer queries) + simulated portfolio exposure modeling (Pandas, NumPy).
 
 • AI / NLP Engine: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli via Hugging Face transformers (batch_size=32 on Google Colab T4 GPU).
-• Data Hygiene: Regex line-break normalization ([\r\n]+) prior to CSV export to ensure strict 1:1 row integrity during Power Query ingestion.
+
+• Data Hygiene: Text truncation (350-character cap) and null/short-string filtering prior to inference and CSV export to ensure clean schema ingestion in Power BI.
+
 • Business Intelligence: Microsoft Power BI Desktop (DAX Measures, RANKX Dynamic Conditional Formatting, Built-in Key Influencers AI Visual).
 
 🔍 Key Data Interpretations & Analytical Findings
