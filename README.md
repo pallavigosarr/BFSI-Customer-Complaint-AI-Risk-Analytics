@@ -60,7 +60,8 @@ An audit of the 2,000 AI-classified retail banking records and Power BI KPIs rev
 ---
 
 ## 📊 Power BI Dashboard Preview
-<img width="867" height="485" alt="bfsi_dashboard_preview" src="https://github.com" />
+<img width="867" height="485" alt="bfsi_dashboard_preview" src="https://github.com/user-attachments/assets/9bdc6463-b6df-418b-9e33-489077ded706" />
+
 
 ### Key Dashboard Components
 * **Executive KPI Cards:** Total Complaints (`2,000`), Escalation Rate % (`4.8%` / `0.05`), Portfolio Exposure at Risk (`₹7.29M`), Immediate Escalation Cases (`34`), High-Risk Escalations (`96`), and Average AI Confidence % (`43.06%`).
