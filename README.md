@@ -60,7 +60,8 @@ An audit of the 2,000 AI-classified retail banking records and Power BI KPIs rev
 ---
 
 ## 📊 Power BI Dashboard Preview
-<img width="867" height="485" alt="bfsi_dashboard_preview" src="https://github.com/user-attachments/assets/9bdc6463-b6df-418b-9e33-489077ded706" />
+<img width="867" height="493" alt="bfsi_dashboard_preview" src="https://github.com/user-attachments/assets/deecc26a-53a6-46e9-9fa8-c13f62c4af7f" />
+
 
 
 ### Key Dashboard Components
