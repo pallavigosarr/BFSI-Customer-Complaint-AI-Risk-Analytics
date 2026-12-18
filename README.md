@@ -82,9 +82,7 @@ An audit of the 2,000 AI-classified retail banking records and Power BI KPIs rev
 👤 Author
 
 Pallavi Gosar
+
 Finance Post Graduate | Data Analyst (SQL • Power BI • Advanced Excel • Python • AI-Assisted Analytics)
 🔗 www.linkedin.com/in/pallavi-gosarr-10559322 | 💻 [GitHub Portfoli](https://github.com/pallavigosarr)
 
-
-👤 Author
-Pallavi Gosar
