@@ -1,4 +1,4 @@
-This is readme file 🏦 BFSI Customer Complaint & Risk Escalation AI Analytics
+🏦 BFSI Customer Complaint & Risk Escalation AI Analytics
 
 📌 Business Problem
 
@@ -73,12 +73,4 @@ Key Dashboard Components
 3. Open BFSI_AI_Risk_Dashboard.pbix in Power BI Desktop and click Refresh to load the dataset and DAX visuals.
 
 👤 Author
-
-Analyze csv file and in simple language explain insights
-
-👤 Author
-
 Pallavi Gosar
-Finance Post Graduate | Data Analyst (SQL • Power BI • Advanced Excel • Python • AI-Assisted Analytics)
-
-🔗 [LinkedIn](https://www.linkedin.com/in/pallavi-gosarr-10559322/)| 💻 [GitHub Portfolio](https://github.com/pallavigosarr)
