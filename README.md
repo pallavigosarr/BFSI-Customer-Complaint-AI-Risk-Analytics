@@ -1,76 +1,81 @@
-🏦 BFSI Customer Complaint & Risk Escalation AI Analytics
+# 🏦 BFSI Customer Complaint & Risk Escalation AI Analytics
 
-📌 Business Problem
+## 📌 Business Problem
+Retail banks, credit card issuers, and financial KPOs receive thousands of unstructured customer support queries and complaints daily—ranging from card declines, stuck ATM cards, and pending transfers to unauthorized charges and account closure threats. Manual first-in-first-out (FIFO) ticket triage creates two major operational risks:
+1. **Delayed Fraud & Churn Intervention:** High-net-worth customers threatening account closure or reporting stolen cards wait in the same queue as routine FAQ inquiries.
+2. **Volume Bias Over Value Bias:** Operations teams often prioritize by ticket count rather than **Portfolio Exposure at Risk (₹)**.
 
-Retail banks, credit card issuers, and financial KPOs receive thousands of unstructured customer support queries and complaints daily—ranging from card declines, stuck ATM cards, and pending transfers to unauthorized charges and account closure threats. Manual ticket triage creates two major operational risks:
-1. Delayed Fraud & Churn Intervention: High-net-worth customers threatening account closure or reporting stolen cards sit in the same first-in-first-out queue as routine FAQ inquiries.
-2. Volume Bias Over Value Bias: Operations teams often prioritize by ticket count rather than Portfolio Exposure at Risk (₹).
+---
 
-🎯 Project Objective
+## 🎯 Project Objective
+Build an end-to-end AI-Assisted NLP & Business Intelligence pipeline on **2,000 real retail banking customer queries** (`mteb/banking77` dataset, records `CFPB-100000` to `CFPB-101999`) to:
+1. Classify raw customer narratives into **5 operational banking categories** using batch GPU Zero-Shot inference.
+2. Score escalation and churn urgency alongside model confidence metrics (`ai_confidence_pct`).
+3. Combine AI risk classifications with customer portfolio tiers (**Wealth / Platinum**, **Gold**, **Mass Affluent**, **Standard**) and account balances (**₹5,000 – ₹2,50,000**) to quantify **Portfolio Exposure at Risk** and flag **Immediate Escalation** accounts in Power BI.
 
-Build an end-to-end AI-Assisted NLP & Business Intelligence Pipeline on 2,000 real retail banking customer queries (mteb/banking77 dataset, records CFPB-100000 to CFPB-101999) to:
-1. Automatically classify raw customer narratives into 5 operational banking categories using batch GPU Zero-Shot inference.
-2. Score escalation and churn urgency alongside model confidence metrics (ai_confidence_pct).
-3. Combine AI risk classifications with customer portfolio tiers (Wealth / Platinum, Gold, Mass Affluent, Standard) and account balances (₹5,000 – ₹2,50,000) to quantify Portfolio Exposure at Risk and flag Immediate Escalation accounts in Power BI.
+---
 
-🛠️ Tech Stack & Pipeline Architecture
+## 🛠️ Tech Stack & Pipeline Architecture
+* **Data Source:** Hugging Face `mteb/banking77` retail banking dataset (2,000 sampled queries) + simulated portfolio exposure modeling (`Pandas`, `NumPy`).
+* **AI / NLP Engine:** `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` via Hugging Face `transformers` (`batch_size=32` on Google Colab T4 GPU).
+* **Data Hygiene:** 350-character text truncation cap, newline normalization, and null/short-string filtering prior to inference and CSV export for clean Power BI schema ingestion.
+* **Business Intelligence:** Microsoft Power BI Desktop (DAX Measures, `RANKX` Dynamic Conditional Formatting, Built-in Key Influencers AI Visual).
 
-• Data Source: Hugging Face mteb/banking77 retail banking dataset (2,000 sampled customer queries) + simulated portfolio exposure modeling (Pandas, NumPy).
+---
 
-• AI / NLP Engine: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli via Hugging Face transformers (batch_size=32 on Google Colab T4 GPU).
+## 🔍 Key Data Interpretations & Analytical Findings
+An audit of the 2,000 AI-classified retail banking records and Power BI KPIs reveals five critical insights:
 
-• Data Hygiene: Text truncation (350-character cap) and null/short-string filtering prior to inference and CSV export to ensure clean schema ingestion in Power BI.
+1. **Concentrated Financial Exposure (4.8% of Tickets = ₹7.29M at Risk):**
+   * Out of **2,000 total complaints**, only **96 cases (4.8% escalation rate)** are flagged as `High Escalation / Churn Risk`, yet they represent **₹72,89,000 (~₹7.29M)** in Portfolio Exposure at Risk.
+   * Just **34 Immediate Escalation cases** (high-risk Gold and Wealth/Platinum clients with balances `>= ₹75,000`) account for **₹49,55,260 (~₹4.96M)**—**68% of total portfolio exposure**.
 
-• Business Intelligence: Microsoft Power BI Desktop (DAX Measures, RANKX Dynamic Conditional Formatting, Built-in Key Influencers AI Visual).
+2. **Volume Leader vs. Value-at-Risk Leader:**
+   * **Highest Ticket Volume:** `Account Access & Customer Support Failure` drives the majority of everyday operational volume (~55%+ of queries), spanning card activations, declined payments, pending top-ups/transfers, and ATM errors (`CFPB-100015`, `CFPB-100109`, `CFPB-101242`).
+   * **Highest Financial Exposure:** `Loan Servicing, EMI & Foreclosure Delay` leads all categories with **₹2,666K (₹26.66 Lakh)** at risk, followed closely by `Account Access & Customer Support Failure` at **₹2,240K (₹22.40 Lakh)**, `Billing, Late Fee & Interest Overcharge` (**₹1,305K**), `Unauthorized Transaction & Fraud Dispute` (**₹988K**), and `Credit Report & Score Error` (**₹90K**).
+   * **Top Churn Driver:** Power BI's Key Influencers AI visual confirms that complaints categorized under `Loan Servicing, EMI & Foreclosure Delay` are **1.93x more likely** to trigger `High Escalation / Churn Risk`.
 
-🔍 Key Data Interpretations & Analytical Findings
+3. **Top-Tier Clients Hold ~75% of Risk Exposure:**
+   * **Wealth / Platinum** accounts represent **49.1% (₹3,580K)** of total portfolio exposure at risk, while **Gold** accounts contribute **25.56% (₹1,863K)** and **Mass Affluent** accounts add **22.14% (₹1,614K)**.
+   * Combining `ai_risk_level = "High Escalation / Churn Risk"` with `account_balance_inr >= 75,000` cleanly isolates urgent VIP retention cases—such as Wealth/Platinum clients demanding immediate card delivery, PIN resets, or account closure (`CFPB-100148`, `CFPB-100974`, `CFPB-101247`, `CFPB-100347`).
 
-An audit of the 2,000 AI-classified retail banking records reveals four critical patterns:
-1. Account Access & Payment Friction Dominates Ticket Volume (~55%+ of Queries):
+4. **High-Confidence Fraud & Emergency Signals Require Zero-Latency Routing:**
+   * Queries involving stolen/cloned cards, unrecognized withdrawals, and urgent failed transfers (`CFPB-100040`, `CFPB-100164`, `CFPB-100186`, `CFPB-101073`) consistently score **85%–99% AI confidence**, enabling automated zero-latency routing.
 
- • The largest operational bottleneck is Account Access & Customer Support Failure, driven by recurring failures in card activation, declined card payments, pending top-ups/transfers, ATM cash dispensing errors, and lost/stolen phone or card freezes (e.g., CFPB-100015, CFPB-100109, CFPB-101242).
+5. **Zero-Shot Semantic Drift on General FX & FAQ Queries (43.06% Overall Avg Confidence):**
+   * While explicit operational failures achieve **80%–99% confidence**, general inquiries on foreign exchange rates, virtual cards, and KYC identity checks (`CFPB-100001`, `CFPB-100008`, `CFPB-100110`) score **22%–35% confidence** and frequently drift into `Loan Servicing` or `Billing`.
+   * **Takeaway:** Tracking `ai_confidence_pct` separates high-certainty tickets (`>= 70%`) for automation from low-confidence edge cases (`< 40%`) for human triage or taxonomy expansion.
 
-• Notably, model confidence is highest (80%–99%) on explicit operational failures such as failed transfers, missing cheque/cash deposits, and app top-up errors (CFPB-100049, CFPB-100109, CFPB-101551).
-2. High-Confidence Fraud & Card-Theft Signals Require Zero-Latency Routing:
+---
 
-• Queries involving stolen cards, cloned cards, and unrecognized withdrawals (e.g., CFPB-100040, CFPB-100164, CFPB-100186, CFPB-101073) consistently score 85%–95%+ AI confidence under Unauthorized Transaction & Fraud Dispute.
-3. Exposure-Weighted Triage Separates Urgent Wealth/Gold Churn from Routine FAQs:
+## 💡 Strategic Recommendations for Banking Operations
+1. **Deploy Confidence-Threshold Routing (`>= 70%` Auto-Action vs. `< 40%` Human Triage):**
+   * Automatically route high-confidence `Unauthorized Transaction & Fraud Dispute` and lost/stolen card tickets directly to the 24/7 Fraud & Card-Freeze Desk, bypassing standard tier-1 chat queues.
+   * Route tickets with `ai_confidence_pct < 40%` to human review or expand the Zero-Shot label taxonomy to include dedicated *FX & International Transfers* and *KYC & Card Issuance* categories.
+2. **Launch Proactive "Pending Transfer & Top-Up" In-App Status Alerts:**
+   * A large share of `Account Access & Customer Support Failure` volume stems from customers checking on "pending" transfers, cheque deposits, or ATM withdrawals. Real-time in-app progress trackers will deflect repetitive tickets and lower escalation rates.
+3. **Institute a 2-Hour SLA Callback for `Immediate Escalation` Accounts (`Balance >= ₹75,000`):**
+   * Equip Relationship Managers with the Power BI Action Queue Table filtered to `priority_action = "Immediate Escalation"` to proactively retain the **34 high-value accounts** holding **₹4.96M** in at-risk balances.
 
-• Combining ai_risk_level = "High Escalation / Churn Risk" with account_balance_inr >= 75,000 isolates high-value Immediate Escalation cases—such as Wealth/Platinum and Gold customers explicitly demanding immediate account termination (CFPB-100347, CFPB-100430, CFPB-101541) or reporting stolen cards (CFPB-101073).
-4. Zero-Shot Semantic Drift on Ambiguous / FX Queries (Human-in-the-Loop Opportunity):
+---
 
-• Because mteb/banking77 comes from a digital multi-currency retail banking domain, general inquiries about foreign currency exchange rates, disposable virtual cards, and KYC identity verification frequently map with lower confidence (22%–35%) into Loan Servicing, EMI & Foreclosure Delay or Billing, Late Fee & Interest Overcharge (e.g., CFPB-100001, CFPB-100008, CFPB-100110).
+## 📊 Power BI Dashboard Preview
+<img width="867" height="485" alt="bfsi_dashboard_preview" src="https://github.com" />
 
-• Takeaway: Tracking ai_confidence_pct directly in the dataset allows analysts to separate high-certainty operational tickets (>= 60%) from low-confidence edge cases (< 35%) that require label refinement or human review.
+### Key Dashboard Components
+* **Executive KPI Cards:** Total Complaints (`2,000`), Escalation Rate % (`4.8%` / `0.05`), Portfolio Exposure at Risk (`₹7.29M`), Immediate Escalation Cases (`34`), High-Risk Escalations (`96`), and Average AI Confidence % (`43.06%`).
+* **Dynamic Risk Bar Chart:** Ranks operational issue categories by Portfolio Exposure at Risk using a `RANKX` DAX measure to highlight the top 2 risk drivers in Red and remaining categories in Blue.
+* **Key Influencers AI Visual:** Identifies which issue categories and customer segments statistically increase the likelihood of `High Escalation / Churn Risk` (`1.93x` lift for Loan Servicing).
+* **Portfolio Exposure Donut Chart:** Breaks down financial exposure at risk across customer tiers (`Wealth / Platinum` at `49.1%`, `Gold` at `25.56%`, `Mass Affluent` at `22.14%`).
+* **Prioritized Action Queue Table:** Displays individual `complaint_id`, `customer_tier`, `ai_issue_category`, `account_balance_inr` (`₹4,955,260` total across the 34 immediate escalation cases), `priority_action`, and `clean_text`.
 
-💡 Strategic Recommendations for Banking Operations
+---
 
-Based on the dashboard findings, leadership should implement three concrete actions:
-1. Deploy Confidence-Threshold Routing (>= 70% Auto-Action vs. < 40% Human Triage):
-• Automatically route high-confidence Unauthorized Transaction & Fraud Dispute and lost/stolen card tickets directly to the 24/7 Fraud & Card-Freeze Desk, bypassing standard tier-1 chat queues.
-• Route tickets with ai_confidence_pct < 40% to a human review queue or expand the Zero-Shot label taxonomy to include dedicated FX & International Transfers and KYC & Card Issuance categories.
-2. Launch Proactive "Pending Transfer & Top-Up" In-App Status Alerts:
-• A substantial share of Account Access & Customer Support Failure volume comes from anxious customers asking why a transfer, cheque deposit, or ATM withdrawal is still "pending." Adding real-time progress trackers in the mobile app will deflect repetitive support tickets and reduce escalation rates.
-3. Institute SLA Priority Callbacks for Immediate Escalation Accounts (Balance >= ₹75,000):
-• Equip the Retention & Relationship Management team with the Power BI Action Queue Table filtered to priority_action = "Immediate Escalation" so Wealth/Platinum and Gold customers experiencing service friction receive proactive outreach within 2 hours.
+## 🚀 How to Reproduce This Project
+1. Open `bfsi_nlp_risk_classification.ipynb` in Google Colab with **T4 GPU** enabled.
+2. Run all cells to load `mteb/banking77`, execute batch Zero-Shot classification, normalize line breaks, and export `bfsi_ai_classified_complaints.csv`.
+3. Open `BFSI_AI_Risk_Dashboard.pbix` in Power BI Desktop and click **Refresh** to load the dataset and DAX visuals.
 
-📊 Power BI Dashboard Preview
-
-<img width="867" height="485" alt="bfsi_dashboard_preview" src="https://github.com/user-attachments/assets/e6fc3cab-6e1e-4095-8897-f203e5d33207" />
-
-
-Key Dashboard Components
-
-• Executive KPI Cards: Total Complaints (2,000), High-Risk Escalations, Escalation Rate %, Portfolio Exposure at Risk (₹), Immediate Escalation Cases, and Average AI Confidence %.
-• Dynamic Risk Bar Chart: Ranks operational issue categories by Portfolio Exposure at Risk, using a RANKX DAX measure to automatically highlight the top 2 risk drivers in Red (#DC2626) and remaining categories in Amber (#F59E0B).
-• Key Influencers AI Visual: Identifies which issue categories and customer segments statistically increase the likelihood of High Escalation / Churn Risk.
-• Prioritized Action Queue Table: Displays individual complaint_id, customer_tier, account_balance_inr, priority_action, and clean_text for immediate operational follow-up.
-
-🚀 How to Reproduce This Project
-
-1. Open bfsi_nlp_risk_classification.ipynb in Google Colab with T4 GPU enabled.
-2. Run all cells to load mteb/banking77, execute batch Zero-Shot classification, strip newline characters, and export bfsi_ai_classified_complaints.csv.
-3. Open BFSI_AI_Risk_Dashboard.pbix in Power BI Desktop and click Refresh to load the dataset and DAX visuals.
 
 👤 Author
 Pallavi Gosar
