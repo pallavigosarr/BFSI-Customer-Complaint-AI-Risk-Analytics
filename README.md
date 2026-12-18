@@ -84,5 +84,5 @@ An audit of the 2,000 AI-classified retail banking records and Power BI KPIs rev
 Pallavi Gosar
 
 Finance Post Graduate | Data Analyst (SQL • Power BI • Advanced Excel • Python • AI-Assisted Analytics)
-🔗 www.linkedin.com/in/pallavi-gosarr-10559322 | 💻 [GitHub Portfoli](https://github.com/pallavigosarr)
+🔗 www.linkedin.com/in/pallavi-gosarr-10559322 | 💻 [GitHub Portfolio](https://github.com/pallavigosarr)
 
